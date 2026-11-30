@@ -1,0 +1,35 @@
+===== DATASET B: n=130, target=daily_watch_min =====
+missing values: 0 | duplicate rows: 0
+boundary checks (value at column min/max): {'age_years': 14, 'platforms_used': 60, 'avg_session_min': 5, 'night_usage_flag': 130, 'screen_before_sleep_min': 2, 'mental_health_score_1to10': 6, 'daily_watch_min': 4}
+test_size = 0.2 | train (104, 6) | test (26, 6)
+rank(X_train) = 6 | p = 6
+train mean: [20.3173  3.0288 23.9757  0.625  43.8779  7.3788] | train std: [ 4.065   1.464  10.1993  0.4841 19.4512  1.5083]
+largest |r| among predictors = 0.211
+det(G) = 1.0987e+12 | ln det = 27.7252 | cond(G) = 1.8228
+cond([1,X]) raw = 465.13 | cond Gram raw = 216347.81
+eigenvalues: [1.3828 1.1984 1.0202 0.9083 0.7898 0.7586]
+explained variance: [0.2283 0.1978 0.1684 0.1499 0.1304 0.1252]
+cumulative variance: [0.2283 0.4261 0.5945 0.7444 0.8748 1.    ]
+||C v1 - l1 v1|| = 6.305e-16 | ||C - V L V'||_F = 3.397e-15
+k (95% rule) = 6 | k (Kaiser) = 3
+Ridge lambda (5-fold CV) = 2.336 | CV RMSE ridge = 59.16
+CV RMSE OLS = 59.2
+
+Model | test RMSE (min) | test MAE (min) | test R2
+Full OLS | 45.56 | 36.95 | 0.5327
+PCA OLS (95%, k=6) | 45.56 | 36.95 | 0.5327
+PCA OLS (Kaiser, k=3) | 58.33 | 46.95 | 0.2338
+Ridge (lambda=2.34) | 44.84 | 36.22 | 0.5472
+Mean baseline | 69.27 | 60.40 | -0.0803
+PCA k-sweep (test RMSE / R2): {1: (57.25, 0.262), 2: (59.65, 0.199), 3: (58.33, 0.234), 4: (51.88, 0.394), 5: (53.72, 0.35), 6: (45.56, 0.533)}
+standardized OLS coefficients [intercept, features...]: [203.5501   1.9894  -1.5267  -5.8942   4.4591   5.3697 -71.2832]
+   age_years: 1.99 min per SD
+   platforms_used: -1.53 min per SD
+   avg_session_min: -5.89 min per SD
+   night_usage_flag: 4.46 min per SD
+   screen_before_sleep_min: 5.37 min per SD
+   mental_health_score_1to10: -71.28 min per SD
+residual mean = 1.05 | std = 45.55 | max |resid| = 92.2
+tercile low (n=9) RMSE = 38.42
+tercile mid (n=8) RMSE = 40.6
+tercile high (n=9) RMSE = 55.27
