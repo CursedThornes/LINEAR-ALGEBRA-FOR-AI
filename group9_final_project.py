@@ -3,9 +3,7 @@ Linear Algebra for AI - Final Project (Group 9, BSIT-2114)
 Gen Z social media watch-time: OLS, PCA and Ridge regression
 Target: daily_watch_min (minutes per day)
 
-Needs (same folder): Dataset_B_GenZ.csv  (dataset_A.csv optional)
-Run: python group9_final_project.py
-Writes: results_log_<tag>.txt and scree/pca/pred_vs_actual/residuals/weights PNGs.
+
 """
 from pathlib import Path
 import numpy as np
@@ -16,12 +14,11 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split, KFold
 from sklearn.preprocessing import StandardScaler
 
-SEED, TARGET, TEST_SIZE = 42, "daily_watch_min", 0.20   # 0.20 -> 104 train / 26 test for 130 rows
+SEED, TARGET, TEST_SIZE = 42, "daily_watch_min", 0.20
 BASE = Path(__file__).resolve().parent
 ID_COLS = ["respondent_id", "record_id", "genz_id"]
 
 
-# ---------------- helper functions ----------------
 def rmse(a, b):
     return float(np.sqrt(np.mean((a - b) ** 2)))
 
@@ -55,7 +52,6 @@ def load(filename):
     return df.drop(columns=[c for c in ID_COLS if c in df.columns])
 
 
-# ---------------- main analysis ----------------
 def analyse(df, tag):
     t = tag.lower()
     lines = []
@@ -73,23 +69,19 @@ def analyse(df, tag):
     log("boundary checks (value at column min/max):",
         {c: int((df[c] == df[c].min()).sum() + (df[c] == df[c].max()).sum()) for c in df.columns})
 
-    # 1) split first, then fit everything on TRAIN only
     Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=TEST_SIZE, random_state=SEED)
     p = Xtr.shape[1]
     log("test_size =", TEST_SIZE, "| train", Xtr.shape, "| test", Xte.shape)
 
-    # 2) rank and standardisation:  z = (x - mu) / sigma
     log("rank(X_train) =", np.linalg.matrix_rank(Xtr), "| p =", p)
     scaler = StandardScaler().fit(Xtr)
     Ztr, Zte = scaler.transform(Xtr), scaler.transform(Xte)
     log("train mean:", scaler.mean_.round(4), "| train std:", scaler.scale_.round(4))
 
-    # correlations
     R = np.corrcoef(Xtr, rowvar=False)
     off = np.abs(R[~np.eye(p, dtype=bool)])
     log("largest |r| among predictors =", round(float(off.max()), 3))
 
-    # 3) Gram matrix and conditioning
     G = Ztr.T @ Ztr
     sign, logdet = np.linalg.slogdet(G)
     log("det(G) =", f"{np.linalg.det(G):.4e}", "| ln det =", round(float(logdet), 4),
@@ -97,7 +89,6 @@ def analyse(df, tag):
     log("cond([1,X]) raw =", round(np.linalg.cond(add_bias(Xtr)), 2),
         "| cond Gram raw =", round(np.linalg.cond(add_bias(Xtr).T @ add_bias(Xtr)), 2))
 
-    # 4) PCA by eigen-decomposition of the covariance matrix
     C = np.cov(Ztr, rowvar=False)
     w, V = np.linalg.eigh(C)
     order = np.argsort(w)[::-1]
@@ -112,7 +103,6 @@ def analyse(df, tag):
     kaiser = max(1, int((w > 1).sum()))
     log("k (95% rule) =", k95, "| k (Kaiser) =", kaiser)
 
-    # 5) Ridge: choose lambda by 5-fold CV on the training set (scaler refit inside each fold)
     lams = np.logspace(-2, 3, 20)
     cv_err = []
     for lam_ in lams:
@@ -131,7 +121,6 @@ def analyse(df, tag):
         ols_cv.append(rmse(ytr[b], add_bias(sc.transform(Xtr[b])) @ beta))
     log("CV RMSE OLS =", round(float(np.mean(ols_cv)), 2))
 
-    # 6) fit the models and predict the test set
     b_full = ols(Ztr, ytr)
     b_k95 = ols(Ztr @ V[:, :k95], ytr)
     b_kai = ols(Ztr @ V[:, :kaiser], ytr)
@@ -162,7 +151,6 @@ def analyse(df, tag):
         m = terc == k
         log(f"tercile {name} (n={int(m.sum())}) RMSE =", round(rmse(yte[m], best[m]), 2))
 
-    # 7) plots
     plt.figure(figsize=(6, 4))
     plt.plot(range(1, p + 1), w / w.sum(), "o-", label="per component")
     plt.plot(range(1, p + 1), cum, "s--", label="cumulative")

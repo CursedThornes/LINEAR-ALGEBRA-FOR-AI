@@ -42,39 +42,64 @@ Dataset A will run automatically if `dataset_A.csv` is placed in the project fol
 
 ## Requirements
 
+<<<<<<< HEAD
 - Python 3.14 (the workspace is configured to use the project's `.venv`)
+=======
+- Python 3.11 or later
+>>>>>>> e76dfa4a7a34c820fba64ae689e5c6fe59a24dac
 - NumPy
 - pandas
 - Matplotlib
 - scikit-learn
 
+<<<<<<< HEAD
 Create the environment and install the dependencies from PowerShell:
 
 ```powershell
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+=======
+Install the dependencies with:
+
+```powershell
+py -3.11 -m pip install numpy pandas matplotlib scikit-learn
+>>>>>>> e76dfa4a7a34c820fba64ae689e5c6fe59a24dac
 ```
 
 ## Running the Project
 
+<<<<<<< HEAD
 In VS Code, open this project folder, select `.venv` as the Python interpreter if it is not selected automatically, then click **Run Python File**. The project workspace settings point to this environment.
 
 Or run it from PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe .\group9_final_project.py
+=======
+From the project folder, run:
+
+```powershell
+py -3.11 group9_final_project.py
+>>>>>>> e76dfa4a7a34c820fba64ae689e5c6fe59a24dac
 ```
 
 ## Generated Outputs
 
 The program creates:
 
+<<<<<<< HEAD
 - `results_log_<dataset>.txt` - detailed numerical and model results
+=======
+- `results_log.txt` - detailed numerical and model results
+>>>>>>> e76dfa4a7a34c820fba64ae689e5c6fe59a24dac
 - `scree_<dataset>.png` - explained variance and cumulative variance
 - `pca_<dataset>.png` - PCA scatter plot
 - `pred_vs_actual_<dataset>.png` - predicted versus actual target values
 - `residuals_<dataset>.png` - residual analysis plot
+<<<<<<< HEAD
 - `weights_<dataset>.png` - standardized OLS feature weights
+=======
+>>>>>>> e76dfa4a7a34c820fba64ae689e5c6fe59a24dac
 
 The dataset suffix is `b` for Dataset B and `a` for Dataset A.
 
@@ -84,7 +109,11 @@ The project follows this workflow:
 
 1. Load and validate the datasets.
 2. Remove identifier columns.
+<<<<<<< HEAD
 3. Split the data using an 80/20 train-test split and a fixed random seed.
+=======
+3. Split the data using a 75/25 train-test split and a fixed random seed.
+>>>>>>> e76dfa4a7a34c820fba64ae689e5c6fe59a24dac
 4. Fit the scaler, PCA, OLS, and ridge models using training data only.
 5. Evaluate models once using the held-out test data.
 6. Select ridge regularization strength through five-fold cross-validation on the training data.
